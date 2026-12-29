@@ -3,3 +3,4 @@ build/
 .vscode/
 db_config.txt
 proxy_config.txt
+debug_*.html

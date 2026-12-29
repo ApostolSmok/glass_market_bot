@@ -156,7 +156,7 @@ std::string parse_butb(const std::string& conn_str, const std::string& proxy_url
                     RETURNING id;
                 )";
 
-                std::string tender_url = "https://zakupki.butb.by/auctions/reestrauctions.html" + tender_number;
+                std::string tender_url = "https://zakupki.butb.by/auctions/reestrauctions.html";
                 pqxx::result R = W.exec(sql, pqxx::params{tender_number, "BUTB", "См. на сайте", std::to_string(price_value), tender_url, chat_id});
 
                 if (!R.empty()) {
@@ -284,13 +284,20 @@ int main() {
         bot.getEvents().onNonCommandMessage([&bot](TgBot::Message::Ptr message) {
             if (message->text == "Начать") {
                 TgBot::InlineKeyboardMarkup::Ptr inlineMarkup(new TgBot::InlineKeyboardMarkup);
-                std::vector<TgBot::InlineKeyboardButton::Ptr> row;
-                
-                TgBot::InlineKeyboardButton::Ptr btnScan(new TgBot::InlineKeyboardButton);
-                btnScan->text = "Поиск тендеров";
-                btnScan->callbackData = "scan_butb"; 
-                row.push_back(btnScan);
-                inlineMarkup->inlineKeyboard.push_back(row);
+
+                std::vector<TgBot::InlineKeyboardButton::Ptr> rowButb;
+                TgBot::InlineKeyboardButton::Ptr btnScanButb(new TgBot::InlineKeyboardButton);
+                btnScanButb->text = "Поиск тендеров (БУТБ)";
+                btnScanButb->callbackData = "scan_butb";
+                rowButb.push_back(btnScanButb);
+                inlineMarkup->inlineKeyboard.push_back(rowButb);
+
+                std::vector<TgBot::InlineKeyboardButton::Ptr> rowPpt;
+                TgBot::InlineKeyboardButton::Ptr btnScanPpt(new TgBot::InlineKeyboardButton);
+                btnScanPpt->text = "Поиск торгов (ППТ)";
+                btnScanPpt->callbackData = "scan_ppt";
+                rowPpt.push_back(btnScanPpt);
+                inlineMarkup->inlineKeyboard.push_back(rowPpt);
 
                 bot.getApi().sendMessage(message->chat->id, "Главное меню. Выберите действие:", nullptr, nullptr, inlineMarkup);
             }
@@ -306,7 +313,7 @@ int main() {
                 TgBot::InlineKeyboardMarkup::Ptr repeatMarkup(new TgBot::InlineKeyboardMarkup);
                 std::vector<TgBot::InlineKeyboardButton::Ptr> repeatRow;
                 TgBot::InlineKeyboardButton::Ptr btnRepeat(new TgBot::InlineKeyboardButton);
-                btnRepeat->text = "Повторный поиск";
+                btnRepeat->text = "Повторный поиск БУТБ";
                 btnRepeat->callbackData = "scan_butb";
                 repeatRow.push_back(btnRepeat);
                 repeatMarkup->inlineKeyboard.push_back(repeatRow);

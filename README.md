@@ -81,5 +81,5 @@ Logs can be monitored via: `sudo journalctl -u tgbot -f`.
 
 ## Maintenance Scripts
 The repository includes utility scripts for server management:
-*   `backup_db_2.sh`: Executes daily PostgreSQL dumps via `cron` and automatically purges backups older than 7 days.
+*   `backup_db.sh`: Executes daily PostgreSQL dumps via `cron` and automatically purges backups older than 7 days.
 *   `update_bot.sh`: Halts the systemd service, recompiles the backend from the latest source code, and restarts the service.
